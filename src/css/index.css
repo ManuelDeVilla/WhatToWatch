@@ -23,6 +23,8 @@
   --application-white-color: rgb(225, 225, 225);
   --application-red-color: rgb(220, 38, 38);
   --application-hover-red-color: rgb(167, 17, 17);
+  --application-grey-background: rgb(37, 37, 37);
+  --application-hover-grey-background: rgb(19, 19, 19);
 }
 
 * {
@@ -91,4 +93,11 @@ button, input, select, textarea {
   display: flex;
   justify-content: space-between;
   padding: 0 0.2rem;
+}
+
+/* Page container */
+/* For giving padding for each whole page */
+.pageContainer {
+  padding-top: 5rem;
+  outline: 1px solid white;
 }

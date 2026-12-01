@@ -1,5 +1,5 @@
 import Select from 'react-select';
-import SearchIcon from '/src/assets/icons/search.svg?react';
+import Searchbar from '../../../components/search_bar/Searchbar.jsx';
 import { selectCustomStyle } from '../../../utils/designs.js';
 import styles from '../css/ShowLists.module.css';
 import { PLACEHOLDER_MAP, SHOW_TYPE, LIST_TYPE, GENRE_OPTIONS } from '../../../utils/variables.js';
@@ -10,23 +10,23 @@ export default function ListHeader({stateSetters, type, filter_data}) {
     handleSearchChange
   } = stateSetters;
 
-  const genre_value = GENRE_OPTIONS.find((value) => value.value === filter_data.genre);
-  const list_type_value = LIST_TYPE.find((value) => value.value === filter_data.list_type);
-  const show_type_value = SHOW_TYPE.find((value) => value.value === filter_data.show_type);
+  const genreValue = GENRE_OPTIONS.find((value) => value.value === filter_data.genre);
+  const listTypeValue = LIST_TYPE.find((value) => value.value === filter_data.list_type);
+  const showTypeValue = SHOW_TYPE.find((value) => value.value === filter_data.show_type);
 
-  const text_placeholder = PLACEHOLDER_MAP[filter_data.show_type] || '';
+  const textPlaceholder = PLACEHOLDER_MAP[filter_data.show_type] || '';
 
   return (
     <section className={ styles.listHeader }>
       <div className={ styles.headerTextContent }>
         <h1>WhatToWatch</h1>
-        <p>{`Explore amazing ${text_placeholder} around the world.`}</p>
+        <p>{`Explore amazing ${textPlaceholder} around the world.`}</p>
       </div>
       <div className={ styles.inputContainer }>
-        <div className={ styles.searchbar }>
-          <input onChange={(e) => handleSearchChange(e)} type="text" placeholder={`Search for ${text_placeholder}...`} />
-          <SearchIcon />
-        </div>
+        <Searchbar
+          handleSearchChange={handleSearchChange}
+          textPlaceholder={textPlaceholder} 
+        />
 
         {
           type != 'person' &&
@@ -35,19 +35,19 @@ export default function ListHeader({stateSetters, type, filter_data}) {
               onChange={(option) => handleFilterChange('genre', option)}
               styles={selectCustomStyle}
               options={GENRE_OPTIONS}
-              value={genre_value}
+              value={genreValue}
             />
             <Select
               onChange={(option) => handleFilterChange('list_type', option)}
               styles={selectCustomStyle}
               options={LIST_TYPE}
-              value={list_type_value}
+              value={listTypeValue}
             />
             <Select
               onChange={(option) => handleFilterChange('show_type', option)}
               styles={selectCustomStyle}
               options={SHOW_TYPE}
-              value={show_type_value}
+              value={showTypeValue}
             />
           </>
         }

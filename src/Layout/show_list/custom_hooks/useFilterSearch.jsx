@@ -33,7 +33,7 @@ export default function useFilterSearch({formatted_data, passed_type}) {
 
   const handleSearchChange = (e) => {
     isFilterized.current = true;
-    setTextSearch(e.target.value)
+    setTextSearch(e.target.value);
   }
 
   // For Filters

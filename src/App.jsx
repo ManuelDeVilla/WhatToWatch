@@ -5,6 +5,7 @@ import ShowDetails, { showDetailsLoader } from './Layout/details/shows/ShowDetai
 import ShowLists, { showListLoader } from './Layout/show_list/ShowLists.jsx';
 import PersonDetails, {personDetailsLoader} from './Layout/details/persons/PersonDetails.jsx';
 import LoginRedirect from './components/registration/auth/LoginRedirect.jsx';
+import Watchlist from './Layout/watchlist/Watchlist.jsx';
 
 export default function App() {
   const router = createBrowserRouter([
@@ -18,7 +19,7 @@ export default function App() {
           loader: homeLoader
         },
 
-        // Types of lists [movie, tv, person]
+        // Types of lists [all (both movie and tv), movie, tv, person]
         {
           path: ':type',
           element: <ShowLists />,
@@ -37,7 +38,8 @@ export default function App() {
 
         // Watchlist Group Page
         {
-          path: '/watchgroup'
+          path: '/watchgroup',
+          element: <Watchlist />
         },
 
         // AUTH

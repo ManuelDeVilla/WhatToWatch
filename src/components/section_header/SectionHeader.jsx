@@ -1,4 +1,3 @@
-import React from 'react';
 import styles from './css/SectionHeader.module.css';
 
 export default function SectionHeader({title}) {

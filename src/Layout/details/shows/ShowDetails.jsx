@@ -102,7 +102,7 @@ export default function Show() {
             show_data={show_data}
           />
       }
-      <RelatedIntersSection
+      <RelatedInterestSection
         genres={show_data.genres}
       />
     </div>
