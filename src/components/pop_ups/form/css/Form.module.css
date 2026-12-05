@@ -1,0 +1,8 @@
+.formContainer {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  height: 50vh;
+  width: 40vw;
+  outline: 1px dashed red;
+}

@@ -1,6 +1,9 @@
-import styles from "./css/Watchlist.module.css"
+import styles from "./css/Watchlist.module.css";
+
 import SearchBar from "../../components/search_bar/Searchbar";
 import SectionHeader from '../../components/section_header/SectionHeader';
+import Form from "../../components/pop_ups/form/Form";
+
 import AddIcon from '../../assets/icons/add.svg?react';
 
 export default function Watchlist() {
@@ -19,6 +22,7 @@ export default function Watchlist() {
             <AddIcon />
             Create Group
           </button>
+          <Form />
         </div>    
       </section>
 
